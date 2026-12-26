@@ -25,6 +25,9 @@ python3 main.py
 cat /output/entry.txt
 ```
 
+The line is 76 characters. Before writing, `main.py` checks that it is a
+single line within the 1–160 character gate and fails loudly otherwise.
+
 Set `OUTPUT_PATH` to write somewhere else for local testing:
 
 ```sh

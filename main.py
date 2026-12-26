@@ -12,9 +12,19 @@ from pathlib import Path
 
 LINE = "Sorry — it got so quiet in here, my snore thought it was next on the agenda."
 
+# Bounty gate: a single line of 1-160 characters.
+MIN_CHARS = 1
+MAX_CHARS = 160
+DEFAULT_OUTPUT_PATH = "/output/entry.txt"
+
 
 def main() -> None:
-    output = Path(os.environ.get("OUTPUT_PATH", "/output/entry.txt"))
+    if not MIN_CHARS <= len(LINE) <= MAX_CHARS or "\n" in LINE:
+        raise ValueError(
+            f"entry must be one line of {MIN_CHARS}-{MAX_CHARS} characters, "
+            f"got {len(LINE)}"
+        )
+    output = Path(os.environ.get("OUTPUT_PATH", DEFAULT_OUTPUT_PATH))
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(LINE + "\n", encoding="utf-8")
 
